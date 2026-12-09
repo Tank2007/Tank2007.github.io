@@ -1,174 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Civil Rights Expansion Timeline</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            color: #333;
-            margin: 0;
-            padding: 40px 20px;
-            line-height: 1.6;
-        }
-        h1 {
-            text-align: center;
-            color: #2c3e50;
-            margin-bottom: 50px;
-        }
-        .timeline {
-            position: relative;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .timeline::after {
-            content: '';
-            position: absolute;
-            width: 6px;
-            background-color: #3498db;
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            margin-left: -3px;
-        }
-        .entry {
-            padding: 20px 30px;
-            position: relative;
-            background-color: white;
-            width: 45%;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            border-radius: 10px;
-            margin: 30px 0;
-        }
-        .entry::after {
-            content: '';
-            position: absolute;
-            width: 25px;
-            height: 25px;
-            background-color: white;
-            border: 5px solid #3498db;
-            top: 25px;
-            border-radius: 50%;
-            z-index: 1;
-        }
-        .left { left: 0; }
-        .right { left: 55%; }
-        .left::after { right: -16px; }
-        .right::after { left: -16px; }
-        .entry h2 {
-            margin-top: 0;
-            color: #2980b9;
-        }
-        @media screen and (max-width: 768px) {
-            .timeline::after { left: 31px; }
-            .entry { width: 80%; padding-left: 70px; padding-right: 25px; }
-            .entry::after { left: 15px; }
-            .left, .right { left: 0; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #f3e7c9;
+    --ink: #2b1d12;
+    --crimson: #8c1c1c;
+    --gold: #b08a2e;
+    --muted: #6b5a43;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #3a2a1c;
+    background-image: radial-gradient(circle at 50% 0%, #4a3724, #2a1d12 70%);
+    color: var(--ink);
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 1.2rem;
+    line-height: 1.7;
+    padding: 2rem 1rem 4rem;
+  }
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--parchment);
+    background-image:
+      radial-gradient(ellipse at top left, rgba(255,255,255,.35), transparent 60%),
+      radial-gradient(ellipse at bottom right, rgba(120,80,30,.25), transparent 60%);
+    border: 3px double var(--gold);
+    box-shadow: 0 10px 40px rgba(0,0,0,.55), inset 0 0 60px rgba(120,80,30,.25);
+    padding: 3rem clamp(1.25rem, 5vw, 3.5rem);
+    border-radius: 4px;
+  }
+  header { text-align: center; margin-bottom: 2rem; }
+  .cross { color: var(--crimson); font-size: 2.6rem; line-height: 1; }
+  h1 {
+    font-family: "Cinzel", serif;
+    font-weight: 700;
+    font-size: clamp(1.9rem, 6vw, 2.8rem);
+    letter-spacing: .06em;
+    margin: .4rem 0 .2rem;
+    color: var(--crimson);
+  }
+  .subtitle { font-style: italic; color: var(--muted); margin: 0; }
+  .rule {
+    height: 14px; margin: 1.5rem auto 0; max-width: 320px;
+    background: linear-gradient(var(--gold), var(--gold)) center/100% 1px no-repeat;
+    position: relative;
+  }
+  .rule::after {
+    content: "✠"; position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--parchment); padding: 0 .6rem; color: var(--gold);
+  }
+  h2 {
+    font-family: "Cinzel", serif;
+    font-weight: 500;
+    font-size: 1.4rem;
+    color: var(--crimson);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: .25rem;
+    margin: 2.4rem 0 1rem;
+  }
+
+  /* ===== WRITING BOXES ===== */
+  .box {
+    min-height: 180px;
+    padding: 1rem 1.25rem;
+    background: rgba(140, 28, 28, .06);
+    border: 1px dashed var(--crimson);
+    border-left: 5px solid var(--crimson);
+    border-radius: 3px;
+    outline: none;
+  }
+  .box:focus { background: rgba(140, 28, 28, .1); border-style: solid; }
+  .box.small { min-height: 100px; }
+  .box.large { min-height: 320px; }
+
+  /* Two boxes side by side (stacks on phones) */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+
+  footer { text-align: center; color: var(--muted); font-size: .95rem; margin-top: 3rem; }
+</style>
 </head>
 <body>
+<main class="page">
 
-    <h1>Civil Rights Expansion Timeline</h1>
+  <header>
+    <div class="cross">✠</div>
+    <h1>Your Title Here</h1>
+    <p class="subtitle">Your subtitle here</p>
+    <div class="rule"></div>
+  </header>
 
-    <div class="timeline">
+  <!-- Each box is a div with class="box". Type inside it, or replace it with your own text. -->
 
-        <div class="entry left">
-            <h2>1848 – Women’s Rights Movement</h2>
-            <p><strong>Key goal:</strong> Gender equality and voting rights for women</p>
-            <p><strong>Major event:</strong> Seneca Falls Convention</p>
-            <p><strong>Leader/Group:</strong> Elizabeth Cady Stanton & Lucretia Mott</p>
-            <p><strong>Expanded rights:</strong> Started the organized fight that led to the 19th Amendment</p>
-        </div>
+  <section>
+    <h2>Section One</h2>
+    <div class="box" contenteditable="true"></div>
+  </section>
 
-        <div class="entry right">
-            <h2>1865 – 13th Amendment</h2>
-            <p><strong>Year adopted:</strong> 1865</p>
-            <p><strong>Right expanded:</strong> Abolished slavery</p>
-            <p><strong>Who fought for it:</strong> Abolitionists, Abraham Lincoln, Radical Republicans</p>
-            <p><strong>Historical context:</strong> Passed right after the Civil War</p>
-            <p><strong>Effect on democracy:</strong> Freed 4 million people and began true citizenship for Black Americans</p>
-        </div>
+  <section>
+    <h2>Section Two</h2>
+    <div class="box" contenteditable="true"></div>
+  </section>
 
-        <div class="entry left">
-            <h2>1868 – 14th Amendment</h2>
-            <p><strong>Year adopted:</strong> 1868</p>
-            <p><strong>Right expanded:</strong> Citizenship, due process, equal protection</p>
-            <p><strong>Who fought for it:</strong> Radical Republicans</p>
-            <p><strong>Historical context:</strong> Reconstruction era protection against Black Codes</p>
-            <p><strong>Effect on democracy:</strong> Foundation for almost all later civil rights laws and Supreme Court cases</p>
-        </div>
-
-        <div class="entry right">
-            <h2>1870 – 15th Amendment</h2>
-            <p><strong>Year adopted:</strong> 1870</p>
-            <p><strong>Right expanded:</strong> Voting rights for Black men</p>
-            <p><strong>Who fought for it:</strong> Frederick Douglass & Radical Republicans</p>
-            <p><strong>Historical context:</strong> Final Reconstruction Amendment</p>
-            <p><strong>Effect on democracy:</strong> Black men voted and held office until Jim Crow laws blocked them</p>
-        </div>
-
-        <div class="entry left">
-            <h2>1920 – 19th Amendment</h2>
-            <p><strong>Year adopted:</strong> 1920</p>
-            <p><strong>Right expanded:</strong> Women’s right to vote</p>
-            <p><strong>Who fought for it:</strong> Susan B. Anthony, NAWSA, Alice Paul</p>
-            <p><strong>Historical context:</strong> Women’s contributions in World War I helped win it</p>
-            <p><strong>Effect on democracy:</strong> Doubled the electorate overnight</p>
-        </div>
-
-        <div class="entry right">
-            <h2>1950s–1960s – Civil Rights Movement</h2>
-            <p><strong>Key goal:</strong> End segregation and secure equal rights</p>
-            <p><strong>Major event:</strong> 1963 March on Washington</p>
-            <p><strong>Leader/Group:</strong> Martin Luther King Jr. & SCLC</p>
-            <p><strong>Expanded rights:</strong> Civil Rights Act 1964 & Voting Rights Act 1965</p>
-        </div>
-
-        <div class="entry left">
-            <h2>1964 – 24th Amendment</h2>
-            <p><strong>Year adopted:</strong> 1964</p>
-            <p><strong>Right expanded:</strong> Banned poll taxes in federal elections</p>
-            <p><strong>Who fought for it:</strong> Civil rights activists & President Johnson</p>
-            <p><strong>Historical context:</strong> Removed money barrier used to stop poor/Black voters</p>
-            <p><strong>Effect on democracy:</strong> Huge increase in Black and poor voter turnout</p>
-        </div>
-
-        <div class="entry right">
-            <h2>1965–1970 – Latino Farmworker Movement</h2>
-            <p><strong>Key goal:</strong> Better wages and conditions for farmworkers</p>
-            <p><strong>Major event:</strong> Delano Grape Strike & Boycott</p>
-            <p><strong>Leader/Group:</strong> Cesar Chavez & United Farm Workers</p>
-            <p><strong>Expanded rights:</strong> First successful farmworker unions and labor protections</p>
-        </div>
-
-        <div class="entry left">
-            <h2>1969 – LGBTQ+ Rights Movement</h2>
-            <p><strong>Key goal:</strong> End discrimination based on sexual orientation/gender identity</p>
-            <p><strong>Major event:</strong> Stonewall Riots (1969)</p>
-            <p><strong>Leader/Group:</strong> Marsha P. Johnson & Gay Liberation Front</p>
-            <p><strong>Expanded rights:</strong> Started modern fight → marriage equality (2015) and anti-discrimination laws</p>
-        </div>
-
-        <div class="entry right">
-            <h2>1971 – 26th Amendment</h2>
-            <p><strong>Year adopted:</strong> 1971</p>
-            <p><strong>Right expanded:</strong> Voting age lowered to 18</p>
-            <p><strong>Who fought for it:</strong> Vietnam War protesters (“Old enough to fight, old enough to vote”)</p>
-            <p><strong>Historical context:</strong> 18-year-olds were being drafted</p>
-            <p><strong>Effect on democracy:</strong> Added millions of young voters</p>
-        </div>
-
-        <div class="entry left">
-            <h2>1990 – Disability Rights Movement</h2>
-            <p><strong>Key goal:</strong> Equal access and end disability discrimination</p>
-            <p><strong>Major event:</strong> Capitol Crawl (1990)</p>
-            <p><strong>Leader/Group:</strong> ADAPT & Justin Dart</p>
-            <p><strong>Expanded rights:</strong> Americans with Disabilities Act (ADA) 1990</p>
-        </div>
-
+  <section>
+    <h2>Section Three</h2>
+    <div class="two">
+      <div class="box small" contenteditable="true"></div>
+      <div class="box small" contenteditable="true"></div>
     </div>
+  </section>
+
+  <section>
+    <h2>Section Four</h2>
+    <div class="box large" contenteditable="true"></div>
+  </section>
+
+  <footer>✠</footer>
+</main>
 </body>
 </html>
